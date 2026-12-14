@@ -11,4 +11,4 @@ An AI-driven mobile app for electricity outage reporting, incident classificatio
 ## Project Structure
 * `/src`: Flutter application code
 * `/docs`: Project documentation and PDF reports
-* `/process_forms`: TSP forms and meeting logs
+* `/process_forms`: Minutes Meeting, TSP_SI, & TSPi Workbook
