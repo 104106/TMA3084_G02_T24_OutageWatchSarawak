@@ -38,7 +38,7 @@ class AuthProvider extends ChangeNotifier {
       final p = AppUser.fromMap(uid, doc.data()!);
       if (!p.isActive) {
         await _auth.signOut();
-        return 'Your account is inactive. Contact an admin.';
+        return 'Account inactive — contact SEB admin';
       }
       user = p;
       loading = false;
@@ -95,13 +95,18 @@ class AuthProvider extends ChangeNotifier {
   }
 
   // FR-03
-  Future<String?> updateProfile(
-      {required String name, required String phone}) async {
+  Future<String?> updateProfile({
+    required String name,
+    required String phone,
+    String? savedAddress,
+  }) async {
     try {
-      await _db
-          .collection('users')
-          .doc(user!.uid)
-          .update({'name': name.trim(), 'phone': phone.trim()});
+      final trimmedAddress = (savedAddress ?? user!.savedAddress).trim();
+      await _db.collection('users').doc(user!.uid).update({
+        'name': name.trim(),
+        'phone': phone.trim(),
+        'savedAddress': trimmedAddress,
+      });
       user = AppUser(
         uid: user!.uid,
         name: name.trim(),
@@ -109,28 +114,35 @@ class AuthProvider extends ChangeNotifier {
         phone: phone.trim(),
         role: user!.role,
         isActive: user!.isActive,
+        savedAddress: trimmedAddress,
       );
       notifyListeners();
       return null;
     } catch (_) {
-      return 'Could not save, try again.';
+      return 'Could not save, try again';
     }
   }
 
-  Future<void> logout() => _auth.signOut();
+  Future<void> logout() async {
+    user = null;
+    notifyListeners();
+    await _auth.signOut();
+  }
 
   String _msg(String code) {
     switch (code) {
       case 'email-already-in-use':
-        return 'Email already registered.';
+        return 'Email already registered';
       case 'weak-password':
         return 'Password must be at least 8 characters.';
       case 'invalid-email':
         return 'Enter a valid email address.';
+      case 'user-disabled':
+        return 'Account inactive — contact SEB admin';
       case 'user-not-found':
       case 'wrong-password':
       case 'invalid-credential':
-        return 'Invalid email or password.';
+        return 'Invalid email or password';
       case 'network-request-failed':
         return 'No internet connection.';
       default:
