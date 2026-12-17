@@ -1,5 +1,5 @@
 class AppUser {
-  final String uid, name, email, phone, role;
+  final String uid, name, email, phone, role, savedAddress;
   final bool isActive;
 
   const AppUser({
@@ -9,6 +9,7 @@ class AppUser {
     required this.phone,
     required this.role,
     required this.isActive,
+    this.savedAddress = '',
   });
 
   factory AppUser.fromMap(String uid, Map<String, dynamic> m) => AppUser(
@@ -18,5 +19,6 @@ class AppUser {
         phone: m['phone'] ?? '',
         role: m['role'] ?? 'customer',
         isActive: m['isActive'] ?? true,
+        savedAddress: m['savedAddress'] ?? '',
       );
 }
