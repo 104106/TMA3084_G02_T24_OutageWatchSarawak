@@ -10,6 +10,8 @@ class OutageReport {
   final String description;
   final String status;
   final DateTime createdAt;
+  final DateTime? outageStartedAt;
+  final String? faultCategory;
 
   const OutageReport({
     required this.id,
@@ -19,6 +21,8 @@ class OutageReport {
     required this.description,
     required this.status,
     required this.createdAt,
+    this.outageStartedAt,
+    this.faultCategory,
   });
 
   factory OutageReport.fromMap(String id, Map<String, dynamic> map) {
@@ -34,14 +38,27 @@ class OutageReport {
       createdAt = DateTime.now();
     }
 
+    final rawStartedAt = map['outageStartedAt'];
+    DateTime? outageStartedAt;
+    if (rawStartedAt is Timestamp) {
+      outageStartedAt = rawStartedAt.toDate();
+    } else if (rawStartedAt is DateTime) {
+      outageStartedAt = rawStartedAt;
+    } else if (rawStartedAt is String) {
+      outageStartedAt = DateTime.tryParse(rawStartedAt);
+    }
+
     return OutageReport(
       id: id,
       customerId: (map['customerId'] ?? '').toString(),
-      referenceCode: (map['referenceCode'] ?? 'OWS-${id.toUpperCase()}').toString(),
+      referenceCode: (map['referenceCode'] ?? 'OWS-${id.toUpperCase()}')
+          .toString(),
       location: (map['location'] ?? 'Sarawak').toString(),
       description: (map['description'] ?? '').toString(),
       status: (map['status'] ?? 'Pending').toString(),
       createdAt: createdAt,
+      outageStartedAt: outageStartedAt,
+      faultCategory: map['faultCategory']?.toString(),
     );
   }
 }

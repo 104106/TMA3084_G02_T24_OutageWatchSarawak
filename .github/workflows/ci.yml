@@ -30,6 +30,12 @@ jobs:
           channel: 'stable'
           cache: true
 
+      - name: Create .env file
+        working-directory: ./src
+        env:
+          MAPTILER_KEY: ${{ secrets.MAPTILER_KEY }}
+        run: printf 'MAPTILER_KEY=%s\n' "$MAPTILER_KEY" > .env
+
       - name: Install Dependencies
         run: flutter pub get
         working-directory: ./src

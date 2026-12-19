@@ -1,7 +1,9 @@
 import 'dart:async';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
+
 import '../models/app_user.dart';
 
 class AuthProvider extends ChangeNotifier {
@@ -59,7 +61,9 @@ class AuthProvider extends ChangeNotifier {
     _manual = true;
     try {
       final cred = await _auth.createUserWithEmailAndPassword(
-          email: email.trim(), password: password);
+        email: email.trim(),
+        password: password,
+      );
       await _db.collection('users').doc(cred.user!.uid).set({
         'name': name.trim(),
         'phone': phone.trim(),
@@ -83,7 +87,9 @@ class AuthProvider extends ChangeNotifier {
     _manual = true;
     try {
       final cred = await _auth.signInWithEmailAndPassword(
-          email: email.trim(), password: password);
+        email: email.trim(),
+        password: password,
+      );
       return await _loadProfile(cred.user!.uid);
     } on FirebaseAuthException catch (e) {
       return _msg(e.code);

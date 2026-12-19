@@ -38,24 +38,24 @@ class AppField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => TextFormField(
-        controller: controller,
-        obscureText: obscure,
-        enabled: enabled,
-        minLines: 1,
-        maxLines: obscure ? 1 : maxLines,
-        keyboardType: type,
-        textInputAction: textInputAction,
-        autofillHints: autofillHints,
-        validator: validator,
-        onFieldSubmitted: onFieldSubmitted,
-        decoration: InputDecoration(
-          labelText: label,
-          hintText: hintText,
-          helperText: helperText,
-          helper: helper,
-          prefixIcon: prefixIcon,
-          suffixIcon: suffixIcon,
-          border: const OutlineInputBorder(),
-        ),
-      );
+    controller: controller,
+    obscureText: obscure,
+    enabled: enabled,
+    minLines: 1,
+    maxLines: obscure ? 1 : maxLines,
+    keyboardType: type,
+    textInputAction: textInputAction,
+    autofillHints: autofillHints,
+    validator: validator,
+    onFieldSubmitted: onFieldSubmitted,
+    decoration: InputDecoration(
+      labelText: label,
+      hintText: hintText,
+      helperText: helperText,
+      helper: helper,
+      prefixIcon: prefixIcon,
+      suffixIcon: suffixIcon,
+      border: const OutlineInputBorder(),
+    ),
+  );
 }
