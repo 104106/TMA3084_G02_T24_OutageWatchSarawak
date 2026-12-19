@@ -478,13 +478,13 @@ void main() {
     testWidgets('technician sees the assigned jobs screen', (tester) async {
       final auth = FakeAuth()..user = userWithRole('technician');
       await tester.pumpWidget(wrap(const AuthGate(), auth));
-      expect(find.text('Assigned jobs (UI-08)'), findsWidgets);
+      expect(find.text('Technician Assigned Jobs'), findsWidgets);
     });
 
     testWidgets('admin sees the admin dashboard', (tester) async {
       final auth = FakeAuth()..user = userWithRole('admin');
       await tester.pumpWidget(wrap(const AuthGate(), auth));
-      expect(find.text('Admin dashboard (UI-06)'), findsWidgets);
+      expect(find.text('Admin Dashboard'), findsWidgets);
     });
   });
 }
