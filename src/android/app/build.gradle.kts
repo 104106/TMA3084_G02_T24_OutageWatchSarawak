@@ -1,3 +1,12 @@
+import java.io.FileInputStream
+import java.util.Properties
+ 
+val localProps = Properties()
+val localFile = rootProject.file("local.properties")
+if (localFile.exists()) localProps.load(FileInputStream(localFile))
+val mapsKey = System.getenv("MAPTILER_KEY")
+    ?: localProps.getProperty("MAPTILER_KEY", "")
+
 plugins {
     id("com.android.application")
     // START: FlutterFire Configuration
@@ -22,7 +31,8 @@ android {
         applicationId = "my.unimas.outagewatch_sarawak"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
-        minSdk = flutter.minSdkVersion
+        minSdk = 24
+        manifestPlaceholders["MAPTILER_KEY"] = mapsKey
         targetSdk = flutter.targetSdkVersion
         // Uses the version code from pubspec.yaml. When using split APKs, 1000 * ABI_VERSION
         // is added automatically by Flutter. (https://developer.android.com/studio/build/configure-apk-splits#configure-APK-versions)
