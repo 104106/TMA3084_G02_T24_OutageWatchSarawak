@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
 import '../../providers/auth_provider.dart';
 import '../../providers/connectivity_provider.dart';
 import '../../theme/app_theme.dart';
@@ -10,10 +11,8 @@ import '../../widgets/app_field.dart';
 class LoginRegisterScreen extends StatefulWidget {
   final int initialTabIndex;
 
-  const LoginRegisterScreen({
-    super.key,
-    this.initialTabIndex = 0,
-  }) : assert(initialTabIndex == 0 || initialTabIndex == 1);
+  const LoginRegisterScreen({super.key, this.initialTabIndex = 0})
+    : assert(initialTabIndex == 0 || initialTabIndex == 1);
 
   @override
   State<LoginRegisterScreen> createState() => _LoginRegisterScreenState();
@@ -126,9 +125,10 @@ class _LoginRegisterScreenState extends State<LoginRegisterScreen>
       _error = null;
     });
 
-    final err = await context
-        .read<AuthProvider>()
-        .login(_loginEmail.text.trim(), _loginPassword.text);
+    final err = await context.read<AuthProvider>().login(
+      _loginEmail.text.trim(),
+      _loginPassword.text,
+    );
 
     if (!mounted) return;
     setState(() {
@@ -147,11 +147,11 @@ class _LoginRegisterScreenState extends State<LoginRegisterScreen>
     });
 
     final err = await context.read<AuthProvider>().register(
-          name: _registerName.text.trim(),
-          phone: _registerPhone.text.trim(),
-          email: _registerEmail.text.trim(),
-          password: _registerPassword.text,
-        );
+      name: _registerName.text.trim(),
+      phone: _registerPhone.text.trim(),
+      email: _registerEmail.text.trim(),
+      password: _registerPassword.text,
+    );
 
     if (!mounted) return;
     if (err == null) {
@@ -191,11 +191,7 @@ class _LoginRegisterScreenState extends State<LoginRegisterScreen>
               borderRadius: BorderRadius.circular(12),
             ),
             child: const Center(
-              child: Icon(
-                Icons.bolt,
-                size: 30,
-                color: AppTheme.sebEnergyGold,
-              ),
+              child: Icon(Icons.bolt, size: 30, color: AppTheme.sebEnergyGold),
             ),
           ),
         ),
@@ -227,8 +223,7 @@ class _LoginRegisterScreenState extends State<LoginRegisterScreen>
       container: true,
       liveRegion: true,
       excludeSemantics: true,
-      label:
-          'Offline warning. No internet connection. Log in and registration require an active connection.',
+      label: 'Offline warning. No internet connection. Log in and registration require an active connection.',
       child: Container(
         key: const Key('ui01_offline_banner'),
         width: double.infinity,
@@ -241,19 +236,15 @@ class _LoginRegisterScreenState extends State<LoginRegisterScreen>
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Icon(
-              Icons.wifi_off,
-              color: alerts.offlineForeground,
-              size: 20,
-            ),
+            Icon(Icons.wifi_off, color: alerts.offlineForeground, size: 20),
             const SizedBox(width: 10),
             Expanded(
               child: Text(
                 'You are offline. Connect to the internet to log in or register.',
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: alerts.offlineForeground,
-                      fontWeight: FontWeight.w500,
-                    ),
+                  color: alerts.offlineForeground,
+                  fontWeight: FontWeight.w500,
+                ),
               ),
             ),
           ],
@@ -281,19 +272,15 @@ class _LoginRegisterScreenState extends State<LoginRegisterScreen>
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Icon(
-              Icons.error_outline,
-              color: alerts.errorForeground,
-              size: 20,
-            ),
+            Icon(Icons.error_outline, color: alerts.errorForeground, size: 20),
             const SizedBox(width: 10),
             Expanded(
               child: Text(
                 message,
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: alerts.errorForeground,
-                      fontWeight: FontWeight.w500,
-                    ),
+                  color: alerts.errorForeground,
+                  fontWeight: FontWeight.w500,
+                ),
               ),
             ),
           ],
@@ -315,10 +302,7 @@ class _LoginRegisterScreenState extends State<LoginRegisterScreen>
       dividerHeight: 1,
       labelColor: AppTheme.sebHydroBlue,
       unselectedLabelColor: cs.onSurfaceVariant,
-      labelStyle: const TextStyle(
-        fontSize: 15,
-        fontWeight: FontWeight.w700,
-      ),
+      labelStyle: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
       unselectedLabelStyle: const TextStyle(
         fontSize: 15,
         fontWeight: FontWeight.w500,
@@ -371,7 +355,9 @@ class _LoginRegisterScreenState extends State<LoginRegisterScreen>
         tooltip: label,
         onPressed: onPressed,
         icon: Icon(
-          isObscured ? Icons.visibility_outlined : Icons.visibility_off_outlined,
+          isObscured
+              ? Icons.visibility_outlined
+              : Icons.visibility_off_outlined,
         ),
       ),
     );
@@ -392,9 +378,7 @@ class _LoginRegisterScreenState extends State<LoginRegisterScreen>
         foregroundColor: Colors.white,
         elevation: 0,
         minimumSize: const Size(double.infinity, 50),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(10),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
       ),
       onPressed: (_loading || !isOnline) ? null : onPressed,
       child: _loading
@@ -542,11 +526,7 @@ class _LoginRegisterScreenState extends State<LoginRegisterScreen>
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Icon(
-                Icons.info_outline,
-                size: 16,
-                color: cs.onSurfaceVariant,
-              ),
+              Icon(Icons.info_outline, size: 16, color: cs.onSurfaceVariant),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
@@ -585,10 +565,7 @@ class _LoginRegisterScreenState extends State<LoginRegisterScreen>
         Text(
           'OutageWatch Sarawak • Academic Prototype for SEB',
           textAlign: TextAlign.center,
-          style: TextStyle(
-            fontSize: 12,
-            color: cs.onSurfaceVariant,
-          ),
+          style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant),
         ),
         const SizedBox(height: 4),
         Text(
@@ -647,14 +624,15 @@ class _LoginRegisterScreenState extends State<LoginRegisterScreen>
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
-                            Container(
-                              height: 3,
-                              color: AppTheme.sebEnergyGold,
-                            ),
+                            Container(height: 3, color: AppTheme.sebEnergyGold),
                             _buildTabBar(context),
                             Padding(
-                              padding:
-                                  const EdgeInsets.fromLTRB(20, 20, 20, 24),
+                              padding: const EdgeInsets.fromLTRB(
+                                20,
+                                20,
+                                20,
+                                24,
+                              ),
                               child: isLoginTab
                                   ? _buildLoginForm(context, isOnline)
                                   : _buildRegisterForm(context, isOnline),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
 import '../../models/app_user.dart';
 import '../../models/outage_report.dart';
 import '../../providers/auth_provider.dart';
@@ -168,20 +169,16 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
 
     setState(() => _savingProfile = true);
     final err = await context.read<AuthProvider>().updateProfile(
-          name: _nameController.text.trim(),
-          phone: _phoneController.text.trim(),
-          savedAddress: _addressController.text.trim(),
-        );
+      name: _nameController.text.trim(),
+      phone: _phoneController.text.trim(),
+      savedAddress: _addressController.text.trim(),
+    );
     if (!mounted) return;
     setState(() => _savingProfile = false);
 
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(
-          content: Text(err ?? 'Profile updated'),
-        ),
-      );
+      ..showSnackBar(SnackBar(content: Text(err ?? 'Profile updated')));
   }
 
   Future<void> _logout() async {
@@ -298,11 +295,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
       ),
       bottom: const PreferredSize(
         preferredSize: Size.fromHeight(1),
-        child: Divider(
-          height: 1,
-          thickness: 1,
-          color: AppTheme.cardBorder,
-        ),
+        child: Divider(height: 1, thickness: 1, color: AppTheme.cardBorder),
       ),
     );
   }
@@ -351,8 +344,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
     return Semantics(
       container: true,
       excludeSemantics: true,
-      label:
-          'Electrical Emergency? Stay clear of fallen power lines or sparks. Call SEB 24-Hour Hotline: 1300-88-3111 immediately.',
+      label: 'Electrical Emergency? Stay clear of fallen power lines or sparks. Call SEB 24-Hour Hotline: 1300-88-3111 immediately.',
       child: Container(
         key: const Key('ui02_hotline_banner'),
         decoration: BoxDecoration(
@@ -610,10 +602,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                 const SizedBox(height: 8),
                 Text(
                   '${report.referenceCode} • ${_formatDate(report.createdAt)}',
-                  style: TextStyle(
-                    fontSize: 12,
-                    color: cs.onSurfaceVariant,
-                  ),
+                  style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant),
                 ),
               ],
             ),
@@ -635,11 +624,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
       ),
       child: Column(
         children: [
-          Icon(
-            Icons.inbox_outlined,
-            size: 28,
-            color: cs.onSurfaceVariant,
-          ),
+          Icon(Icons.inbox_outlined, size: 28, color: cs.onSurfaceVariant),
           const SizedBox(height: 8),
           Text(
             'No outage reports submitted yet',
@@ -767,10 +752,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Container(
-                      height: 3,
-                      color: AppTheme.sebEnergyGold,
-                    ),
+                    Container(height: 3, color: AppTheme.sebEnergyGold),
                     Padding(
                       padding: const EdgeInsets.all(20),
                       child: Form(
@@ -783,8 +765,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                               children: [
                                 Semantics(
                                   image: true,
-                                  label:
-                                      'Profile initials ${_initials(user)}',
+                                  label: 'Profile initials ${_initials(user)}',
                                   child: CircleAvatar(
                                     radius: 26,
                                     backgroundColor: AppTheme.sebHydroBlue,
@@ -834,8 +815,9 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                                           ),
                                           decoration: BoxDecoration(
                                             color: const Color(0xFFDCEBFA),
-                                            borderRadius:
-                                                BorderRadius.circular(999),
+                                            borderRadius: BorderRadius.circular(
+                                              999,
+                                            ),
                                             border: Border.all(
                                               color: const Color(0xFF93C5FD),
                                               width: 1,
@@ -982,9 +964,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
       ),
       bottomNavigationBar: Container(
         decoration: const BoxDecoration(
-          border: Border(
-            top: BorderSide(color: AppTheme.cardBorder, width: 1),
-          ),
+          border: Border(top: BorderSide(color: AppTheme.cardBorder, width: 1)),
         ),
         child: NavigationBar(
           selectedIndex: _selectedTab,

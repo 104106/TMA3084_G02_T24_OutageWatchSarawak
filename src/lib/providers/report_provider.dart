@@ -1,5 +1,7 @@
 import 'dart:async';
+
 import 'package:flutter/foundation.dart';
+
 import '../models/outage_report.dart';
 import '../repositories/report_repository.dart';
 
@@ -17,8 +19,8 @@ class ReportProvider extends ChangeNotifier {
   ReportProvider({
     ReportRepository? repository,
     List<OutageReport>? initialReports,
-  })  : _repository = repository ?? FirestoreReportRepository(),
-        _reports = List<OutageReport>.from(initialReports ?? const []);
+  }) : _repository = repository ?? FirestoreReportRepository(),
+       _reports = List<OutageReport>.from(initialReports ?? const []);
 
   List<OutageReport> get reports => List.unmodifiable(_reports);
   bool get loading => _loading;
@@ -33,19 +35,21 @@ class ReportProvider extends ChangeNotifier {
     notifyListeners();
 
     try {
-      _subscription = _repository.streamCustomerReports(customerId).listen(
-        (items) {
-          _reports = items;
-          _loading = false;
-          _error = null;
-          notifyListeners();
-        },
-        onError: (_) {
-          _loading = false;
-          _error = 'Unable to refresh reports';
-          notifyListeners();
-        },
-      );
+      _subscription = _repository
+          .streamCustomerReports(customerId)
+          .listen(
+            (items) {
+              _reports = items;
+              _loading = false;
+              _error = null;
+              notifyListeners();
+            },
+            onError: (_) {
+              _loading = false;
+              _error = 'Unable to refresh reports';
+              notifyListeners();
+            },
+          );
     } catch (_) {
       _loading = false;
       _error = null;

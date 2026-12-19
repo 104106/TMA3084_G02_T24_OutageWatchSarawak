@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
 import '../providers/auth_provider.dart';
 import '../widgets/app_field.dart';
 
@@ -28,13 +29,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
   Future<void> _save() async {
     if (!_form.currentState!.validate()) return;
     setState(() => _saving = true);
-    final err = await context
-        .read<AuthProvider>()
-        .updateProfile(name: _name.text, phone: _phone.text);
+    final err = await context.read<AuthProvider>().updateProfile(
+      name: _name.text,
+      phone: _phone.text,
+    );
     if (!mounted) return;
     setState(() => _saving = false);
-    ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(err ?? 'Profile updated')));
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(err ?? 'Profile updated')));
   }
 
   Future<void> _logout() async {
@@ -64,21 +66,24 @@ class _ProfileScreenState extends State<ProfileScreen> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Align(
-                    alignment: Alignment.centerLeft,
-                    child: Chip(label: Text('Role: $role'))),
+                  alignment: Alignment.centerLeft,
+                  child: Chip(label: Text('Role: $role')),
+                ),
                 const SizedBox(height: 16),
                 AppField(
                   controller: _name,
                   label: 'Full name',
-                  validator: (v) =>
-                      (v == null || v.trim().isEmpty) ? 'Enter your name' : null,
+                  validator: (v) => (v == null || v.trim().isEmpty)
+                      ? 'Enter your name'
+                      : null,
                 ),
                 const SizedBox(height: 16),
                 AppField(
                   controller: _phone,
                   label: 'Phone number',
                   type: TextInputType.phone,
-                  validator: (v) => (v == null ||
+                  validator: (v) =>
+                      (v == null ||
                           !RegExp(r'^[0-9+\- ]{8,15}$').hasMatch(v.trim()))
                       ? 'Enter a valid phone number'
                       : null,
@@ -92,7 +97,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 ),
                 const SizedBox(height: 12),
                 OutlinedButton(
-                    onPressed: _logout, child: const Text('Log out')),
+                  onPressed: _logout,
+                  child: const Text('Log out'),
+                ),
               ],
             ),
           ),

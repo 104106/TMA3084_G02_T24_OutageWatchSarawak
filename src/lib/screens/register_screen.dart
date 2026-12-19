@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import 'auth/login_register_screen.dart';
 
 class RegisterScreen extends StatelessWidget {

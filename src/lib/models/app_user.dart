@@ -13,12 +13,12 @@ class AppUser {
   });
 
   factory AppUser.fromMap(String uid, Map<String, dynamic> m) => AppUser(
-        uid: uid,
-        name: m['name'] ?? '',
-        email: m['email'] ?? '',
-        phone: m['phone'] ?? '',
-        role: m['role'] ?? 'customer',
-        isActive: m['isActive'] ?? true,
-        savedAddress: m['savedAddress'] ?? '',
-      );
+    uid: uid,
+    name: m['name'] ?? '',
+    email: m['email'] ?? '',
+    phone: m['phone'] ?? '',
+    role: m['role'] ?? 'customer',
+    isActive: m['isActive'] ?? true,
+    savedAddress: m['savedAddress'] ?? '',
+  );
 }

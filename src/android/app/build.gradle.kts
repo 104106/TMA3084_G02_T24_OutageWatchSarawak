@@ -9,7 +9,7 @@ plugins {
 
 android {
     namespace = "my.unimas.outagewatch_sarawak"
-    compileSdk = flutter.compileSdkVersion
+    compileSdk = 36
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
