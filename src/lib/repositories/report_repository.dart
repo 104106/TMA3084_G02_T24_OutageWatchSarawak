@@ -1,4 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+
 import '../models/outage_report.dart';
 
 /// Repository abstraction for customer outage reports (FR-05).

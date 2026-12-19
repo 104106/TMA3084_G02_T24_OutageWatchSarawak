@@ -45,25 +45,30 @@ class AppAlertPalette extends ThemeExtension<AppAlertPalette> {
     Color? errorBackground,
     Color? errorBorder,
     Color? errorForeground,
-  }) =>
-      AppAlertPalette(
-        offlineBackground: offlineBackground ?? this.offlineBackground,
-        offlineBorder: offlineBorder ?? this.offlineBorder,
-        offlineForeground: offlineForeground ?? this.offlineForeground,
-        errorBackground: errorBackground ?? this.errorBackground,
-        errorBorder: errorBorder ?? this.errorBorder,
-        errorForeground: errorForeground ?? this.errorForeground,
-      );
+  }) => AppAlertPalette(
+    offlineBackground: offlineBackground ?? this.offlineBackground,
+    offlineBorder: offlineBorder ?? this.offlineBorder,
+    offlineForeground: offlineForeground ?? this.offlineForeground,
+    errorBackground: errorBackground ?? this.errorBackground,
+    errorBorder: errorBorder ?? this.errorBorder,
+    errorForeground: errorForeground ?? this.errorForeground,
+  );
 
   @override
   AppAlertPalette lerp(ThemeExtension<AppAlertPalette>? other, double t) {
     if (other is! AppAlertPalette) return this;
     return AppAlertPalette(
-      offlineBackground:
-          Color.lerp(offlineBackground, other.offlineBackground, t)!,
+      offlineBackground: Color.lerp(
+        offlineBackground,
+        other.offlineBackground,
+        t,
+      )!,
       offlineBorder: Color.lerp(offlineBorder, other.offlineBorder, t)!,
-      offlineForeground:
-          Color.lerp(offlineForeground, other.offlineForeground, t)!,
+      offlineForeground: Color.lerp(
+        offlineForeground,
+        other.offlineForeground,
+        t,
+      )!,
       errorBackground: Color.lerp(errorBackground, other.errorBackground, t)!,
       errorBorder: Color.lerp(errorBorder, other.errorBorder, t)!,
       errorForeground: Color.lerp(errorForeground, other.errorForeground, t)!,
@@ -239,9 +244,7 @@ class AppTheme {
         ),
       ),
       iconButtonTheme: IconButtonThemeData(
-        style: IconButton.styleFrom(
-          minimumSize: const Size(48, 48),
-        ),
+        style: IconButton.styleFrom(minimumSize: const Size(48, 48)),
       ),
     );
   }

@@ -1,4 +1,5 @@
 import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
@@ -64,8 +65,7 @@ class FakeAuth extends ChangeNotifier implements AuthProvider {
     required String name,
     required String phone,
     String? savedAddress,
-  }) async =>
-      null;
+  }) async => null;
 
   @override
   Future<void> logout() async {}
@@ -79,36 +79,34 @@ Widget wrap(
   FakeAuth auth, {
   ConnectivityProvider? connectivity,
   double textScale = 1.0,
-}) =>
-    MultiProvider(
-      providers: [
-        ChangeNotifierProvider<AuthProvider>.value(value: auth),
-        ChangeNotifierProvider<ConnectivityProvider>.value(
-          value: connectivity ?? ConnectivityProvider(isOnline: true),
-        ),
-      ],
-      child: MaterialApp(
-        theme: AppTheme.lightTheme,
-        darkTheme: AppTheme.darkTheme,
-        themeMode: ThemeMode.light,
-        builder: (context, appChild) => MediaQuery(
-          data: MediaQuery.of(context).copyWith(
-            textScaler: TextScaler.linear(textScale),
-          ),
-          child: appChild!,
-        ),
-        home: child,
-      ),
-    );
+}) => MultiProvider(
+  providers: [
+    ChangeNotifierProvider<AuthProvider>.value(value: auth),
+    ChangeNotifierProvider<ConnectivityProvider>.value(
+      value: connectivity ?? ConnectivityProvider(isOnline: true),
+    ),
+  ],
+  child: MaterialApp(
+    theme: AppTheme.lightTheme,
+    darkTheme: AppTheme.darkTheme,
+    themeMode: ThemeMode.light,
+    builder: (context, appChild) => MediaQuery(
+      data: MediaQuery.of(context)
+          .copyWith(textScaler: TextScaler.linear(textScale)),
+      child: appChild!,
+    ),
+    home: child,
+  ),
+);
 
 AppUser userWithRole(String role) => AppUser(
-      uid: 'u1',
-      name: 'Test User',
-      email: 'test@example.com',
-      phone: '0123456789',
-      role: role,
-      isActive: true,
-    );
+  uid: 'u1',
+  name: 'Test User',
+  email: 'test@example.com',
+  phone: '0123456789',
+  role: role,
+  isActive: true,
+);
 
 Finder field(String label) => find.widgetWithText(TextFormField, label);
 
@@ -136,18 +134,21 @@ void main() {
   });
 
   group('UI-01 LoginRegisterScreen — Log In tab (FR-02)', () {
-    testWidgets('renders branding, TabBar, Email, Password, and Log In button',
-        (tester) async {
-      await tester.pumpWidget(wrap(const LoginRegisterScreen(), FakeAuth()));
-      expect(find.text('OutageWatch Sarawak'), findsOneWidget);
-      expect(find.byType(TabBar), findsOneWidget);
-      expect(field('Email'), findsOneWidget);
-      expect(field('Password'), findsOneWidget);
-      expect(find.byKey(const Key('ui01_login_submit')), findsOneWidget);
-    });
+    testWidgets(
+      'renders branding, TabBar, Email, Password, and Log In button',
+      (tester) async {
+        await tester.pumpWidget(wrap(const LoginRegisterScreen(), FakeAuth()));
+        expect(find.text('OutageWatch Sarawak'), findsOneWidget);
+        expect(find.byType(TabBar), findsOneWidget);
+        expect(field('Email'), findsOneWidget);
+        expect(field('Password'), findsOneWidget);
+        expect(find.byKey(const Key('ui01_login_submit')), findsOneWidget);
+      },
+    );
 
-    testWidgets('validates empty and malformed inputs without calling login',
-        (tester) async {
+    testWidgets('validates empty and malformed inputs without calling login', (
+      tester,
+    ) async {
       final auth = FakeAuth();
       await tester.pumpWidget(wrap(const LoginRegisterScreen(), auth));
       await tester.tap(find.byKey(const Key('ui01_login_submit')));
@@ -158,8 +159,9 @@ void main() {
       expect(auth.loginCalls, 0);
     });
 
-    testWidgets('valid form calls login with trimmed email and password',
-        (tester) async {
+    testWidgets('valid form calls login with trimmed email and password', (
+      tester,
+    ) async {
       final auth = FakeAuth();
       await tester.pumpWidget(wrap(const LoginRegisterScreen(), auth));
       await tester.enterText(field('Email'), '  a@b.com  ');
@@ -172,8 +174,9 @@ void main() {
       expect(auth.lastPassword, 'secret123');
     });
 
-    testWidgets('toggles password visibility via accessible icon button',
-        (tester) async {
+    testWidgets('toggles password visibility via accessible icon button', (
+      tester,
+    ) async {
       final handle = tester.ensureSemantics();
       await tester.pumpWidget(wrap(const LoginRegisterScreen(), FakeAuth()));
 
@@ -200,8 +203,9 @@ void main() {
       handle.dispose();
     });
 
-    testWidgets('shows inline error banner for invalid credentials',
-        (tester) async {
+    testWidgets('shows inline error banner for invalid credentials', (
+      tester,
+    ) async {
       final auth = FakeAuth()..loginResult = 'Invalid email or password';
       await tester.pumpWidget(wrap(const LoginRegisterScreen(), auth));
       await tester.enterText(field('Email'), 'a@b.com');
@@ -213,8 +217,9 @@ void main() {
       expect(find.text('Invalid email or password'), findsOneWidget);
     });
 
-    testWidgets('shows inline error banner for inactive account',
-        (tester) async {
+    testWidgets('shows inline error banner for inactive account', (
+      tester,
+    ) async {
       final auth = FakeAuth()
         ..loginResult = 'Account inactive — contact SEB admin';
       await tester.pumpWidget(wrap(const LoginRegisterScreen(), auth));
@@ -224,38 +229,36 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byKey(const Key('ui01_error_banner')), findsOneWidget);
-      expect(
-        find.text('Account inactive — contact SEB admin'),
-        findsOneWidget,
-      );
+      expect(find.text('Account inactive — contact SEB admin'), findsOneWidget);
     });
 
     testWidgets(
-        'shows CircularProgressIndicator and disables submit while loading',
-        (tester) async {
-      final completer = Completer<String?>();
-      final auth = FakeAuth()..loginCompleter = completer;
-      await tester.pumpWidget(wrap(const LoginRegisterScreen(), auth));
-      await tester.enterText(field('Email'), 'a@b.com');
-      await tester.enterText(field('Password'), 'secret123');
+      'shows CircularProgressIndicator and disables submit while loading',
+      (tester) async {
+        final completer = Completer<String?>();
+        final auth = FakeAuth()..loginCompleter = completer;
+        await tester.pumpWidget(wrap(const LoginRegisterScreen(), auth));
+        await tester.enterText(field('Email'), 'a@b.com');
+        await tester.enterText(field('Password'), 'secret123');
 
-      await tester.tap(find.byKey(const Key('ui01_login_submit')));
-      await tester.pump();
+        await tester.tap(find.byKey(const Key('ui01_login_submit')));
+        await tester.pump();
 
-      expect(find.byType(CircularProgressIndicator), findsOneWidget);
-      final btn = tester.widget<FilledButton>(
-        find.byKey(const Key('ui01_login_submit')),
-      );
-      expect(btn.onPressed, isNull);
+        expect(find.byType(CircularProgressIndicator), findsOneWidget);
+        final btn = tester.widget<FilledButton>(
+          find.byKey(const Key('ui01_login_submit')),
+        );
+        expect(btn.onPressed, isNull);
 
-      // Second tap while loading must not trigger double submission.
-      await tester.tap(find.byKey(const Key('ui01_login_submit')));
-      await tester.pump();
-      expect(auth.loginCalls, 1);
+        // Second tap while loading must not trigger double submission.
+        await tester.tap(find.byKey(const Key('ui01_login_submit')));
+        await tester.pump();
+        expect(auth.loginCalls, 1);
 
-      completer.complete(null);
-      await tester.pumpAndSettle();
-    });
+        completer.complete(null);
+        await tester.pumpAndSettle();
+      },
+    );
   });
 
   group('UI-01 LoginRegisterScreen — Register tab (FR-01)', () {
@@ -295,8 +298,9 @@ void main() {
       );
     });
 
-    testWidgets('rejects empty name, invalid phone, and short password',
-        (tester) async {
+    testWidgets('rejects empty name, invalid phone, and short password', (
+      tester,
+    ) async {
       final auth = FakeAuth();
       await tester.pumpWidget(wrap(const RegisterScreen(), auth));
       await fillRegister(
@@ -334,8 +338,9 @@ void main() {
       expect(auth.lastEmail, 'ali@example.com');
     });
 
-    testWidgets('shows inline error banner when email already registered',
-        (tester) async {
+    testWidgets('shows inline error banner when email already registered', (
+      tester,
+    ) async {
       final auth = FakeAuth()..registerResult = 'Email already registered';
       await tester.pumpWidget(wrap(const RegisterScreen(), auth));
       await fillRegister(tester);
@@ -349,16 +354,13 @@ void main() {
   });
 
   group('UI-01 Offline state & Accessibility (NFR-SUS-02 / SUS-T04)', () {
-    testWidgets('shows persistent amber offline banner and disables submit',
-        (tester) async {
+    testWidgets('shows persistent amber offline banner and disables submit', (
+      tester,
+    ) async {
       final auth = FakeAuth();
       final connectivity = ConnectivityProvider(isOnline: false);
       await tester.pumpWidget(
-        wrap(
-          const LoginRegisterScreen(),
-          auth,
-          connectivity: connectivity,
-        ),
+        wrap(const LoginRegisterScreen(), auth, connectivity: connectivity),
       );
 
       expect(find.byKey(const Key('ui01_offline_banner')), findsOneWidget);
@@ -378,77 +380,83 @@ void main() {
     });
 
     testWidgets(
-        'all primary controls meet >= 48dp touch targets and Semantics labels',
-        (tester) async {
-      final handle = tester.ensureSemantics();
-      final connectivity = ConnectivityProvider(isOnline: false);
-      await tester.pumpWidget(
-        wrap(
-          const LoginRegisterScreen(),
-          FakeAuth(),
-          connectivity: connectivity,
-        ),
-      );
+      'all primary controls meet >= 48dp touch targets and Semantics labels',
+      (tester) async {
+        final handle = tester.ensureSemantics();
+        final connectivity = ConnectivityProvider(isOnline: false);
+        await tester.pumpWidget(
+          wrap(
+            const LoginRegisterScreen(),
+            FakeAuth(),
+            connectivity: connectivity,
+          ),
+        );
 
-      // Submit button >= 48 dp height.
-      final loginSize =
-          tester.getSize(find.byKey(const Key('ui01_login_submit')));
-      expect(loginSize.height, greaterThanOrEqualTo(48));
+        // Submit button >= 48 dp height.
+        final loginSize = tester.getSize(
+          find.byKey(const Key('ui01_login_submit')),
+        );
+        expect(loginSize.height, greaterThanOrEqualTo(48));
 
-      // Password toggle >= 48x48 dp.
-      final toggleSize =
-          tester.getSize(find.byKey(const Key('ui01_login_password_toggle')));
-      expect(toggleSize.width, greaterThanOrEqualTo(48));
-      expect(toggleSize.height, greaterThanOrEqualTo(48));
+        // Password toggle >= 48x48 dp.
+        final toggleSize = tester.getSize(
+          find.byKey(const Key('ui01_login_password_toggle')),
+        );
+        expect(toggleSize.width, greaterThanOrEqualTo(48));
+        expect(toggleSize.height, greaterThanOrEqualTo(48));
 
-      // Tabs >= 48 dp height and explicit Semantics labels present.
-      expect(find.bySemanticsLabel(RegExp('Log In tab')), findsOneWidget);
-      expect(find.bySemanticsLabel(RegExp('Register tab')), findsOneWidget);
-      expect(find.bySemanticsLabel('Show password'), findsOneWidget);
-      expect(
-        find.bySemanticsLabel(
-          'Offline warning. No internet connection. Log in and registration require an active connection.',
-        ),
-        findsOneWidget,
-      );
+        // Tabs >= 48 dp height and explicit Semantics labels present.
+        expect(find.bySemanticsLabel(RegExp('Log In tab')), findsOneWidget);
+        expect(find.bySemanticsLabel(RegExp('Register tab')), findsOneWidget);
+        expect(find.bySemanticsLabel('Show password'), findsOneWidget);
+        expect(
+          find.bySemanticsLabel(
+            'Offline warning. No internet connection. Log in and registration require an active connection.',
+          ),
+          findsOneWidget,
+        );
 
-      // Switch to Register tab and verify Register button height >= 48 dp.
-      await tester.tap(find.text('Register').first);
-      await tester.pumpAndSettle();
-      final registerSize =
-          tester.getSize(find.byKey(const Key('ui01_register_submit')));
-      expect(registerSize.height, greaterThanOrEqualTo(48));
+        // Switch to Register tab and verify Register button height >= 48 dp.
+        await tester.tap(find.text('Register').first);
+        await tester.pumpAndSettle();
+        final registerSize = tester.getSize(
+          find.byKey(const Key('ui01_register_submit')),
+        );
+        expect(registerSize.height, greaterThanOrEqualTo(48));
 
-      handle.dispose();
-    });
+        handle.dispose();
+      },
+    );
 
-    testWidgets('zero RenderFlex overflow at 200% text scale on 390x844 mobile',
-        (tester) async {
-      tester.view.physicalSize = const Size(390, 844);
-      tester.view.devicePixelRatio = 1.0;
-      addTearDown(tester.view.reset);
+    testWidgets(
+      'zero RenderFlex overflow at 200% text scale on 390x844 mobile',
+      (tester) async {
+        tester.view.physicalSize = const Size(390, 844);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.reset);
 
-      final auth = FakeAuth()..loginResult = 'Invalid email or password';
-      final connectivity = ConnectivityProvider(isOnline: false);
+        final auth = FakeAuth()..loginResult = 'Invalid email or password';
+        final connectivity = ConnectivityProvider(isOnline: false);
 
-      await tester.pumpWidget(
-        wrap(
-          const LoginRegisterScreen(),
-          auth,
-          connectivity: connectivity,
-          textScale: 2.0,
-        ),
-      );
-      await tester.pumpAndSettle();
-      expect(tester.takeException(), isNull);
+        await tester.pumpWidget(
+          wrap(
+            const LoginRegisterScreen(),
+            auth,
+            connectivity: connectivity,
+            textScale: 2.0,
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
 
-      // Switch to Register tab at 2.0x text scale.
-      await tester.ensureVisible(find.text('Register').first);
-      await tester.tap(find.text('Register').first);
-      await tester.pumpAndSettle();
-      expect(find.byKey(const Key('ui01_register_submit')), findsOneWidget);
-      expect(tester.takeException(), isNull);
-    });
+        // Switch to Register tab at 2.0x text scale.
+        await tester.ensureVisible(find.text('Register').first);
+        await tester.tap(find.text('Register').first);
+        await tester.pumpAndSettle();
+        expect(find.byKey(const Key('ui01_register_submit')), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      },
+    );
   });
 
   group('FR-02 AuthGate role-based home', () {
@@ -463,8 +471,9 @@ void main() {
       expect(find.byType(LoginRegisterScreen), findsOneWidget);
     });
 
-    testWidgets('legacy LoginScreen wrapper renders LoginRegisterScreen',
-        (tester) async {
+    testWidgets('legacy LoginScreen wrapper renders LoginRegisterScreen', (
+      tester,
+    ) async {
       await tester.pumpWidget(wrap(const LoginScreen(), FakeAuth()));
       expect(find.byType(LoginRegisterScreen), findsOneWidget);
     });
